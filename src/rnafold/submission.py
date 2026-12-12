@@ -22,3 +22,18 @@ def to_rows(target_id: str, sequence: str, models) -> list[list]:
             row += [float(v) for v in models[k, j]]
         rows.append(row)
     return rows
+
+
+def build(rows, n_models: int = 5) -> pd.DataFrame:
+    return pd.DataFrame(rows, columns=columns(n_models))
+
+
+def models_by_target(sub: pd.DataFrame, n_models: int = 5) -> dict:
+    """Inverse of :func:`to_rows`: ``{target: (n_models, L, 3)}``."""
+    sub = sub.assign(_target=sub["ID"].str.rsplit("_", n=1).str[0])
+    out = {}
+    for tid, g in sub.groupby("_target", sort=False):
+        g = g.sort_values("resid")
+        out[tid] = np.stack([g[[f"x_{k}", f"y_{k}", f"z_{k}"]].to_numpy(float)
+                             for k in range(1, n_models + 1)])
+    return out
