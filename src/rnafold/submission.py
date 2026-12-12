@@ -37,3 +37,19 @@ def models_by_target(sub: pd.DataFrame, n_models: int = 5) -> dict:
         out[tid] = np.stack([g[[f"x_{k}", f"y_{k}", f"z_{k}"]].to_numpy(float)
                              for k in range(1, n_models + 1)])
     return out
+
+
+def validate(sub: pd.DataFrame, sequences: pd.DataFrame, n_models: int = 5) -> list[str]:
+    """Return a list of problems (empty list = valid)."""
+    problems = []
+    if list(sub.columns) != columns(n_models):
+        problems.append("columns do not match the required order")
+    expected = sum(len(s) for s in sequences["sequence"])
+    if len(sub) != expected:
+        problems.append(f"expected {expected} rows, found {len(sub)}")
+    coord = sub[[c for c in sub.columns if c[0] in "xyz" and "_" in c]]
+    if coord.isna().any().any():
+        problems.append("missing coordinates")
+    if (coord.abs() > 1e4).any().any():
+        problems.append("coordinates out of range (|v| > 10,000 Å)")
+    return problems
