@@ -1,54 +1,13 @@
-# Stanford_RNA-3d-structure-prediction
-Machine learning based project for predicting RNA three dimensional structures directly from nucleotide sequences, developed for the Stanford RNA 3D Folding Kaggle competition. The work focuses on sequence to structure modeling, deep learning techniques, multiple structure sampling, and TM score based evaluation for accurate RNA folding prediction.
+<p align="center"><img src="assets/banner.svg" alt="RNA 3D Structure Prediction" width="100%"></p>
 
+<h1 align="center">Stanford RNA 3D Structure Prediction</h1>
 
-# Stanford RNA 3D Folding – Kaggle Competition
+<p align="center"><b>Deep-learning RNA 3D folding: a fine-tuned RibonanzaNet predicts C1′ coordinates from sequence, with five structures per RNA from Monte-Carlo dropout</b></p>
 
-Predicting the three-dimensional (3D) structure of RNA molecules from their nucleotide sequences using machine learning.
-
-This repository contains my solution and experiments for the **Stanford RNA 3D Folding** Kaggle competition, which focuses on advancing RNA structure prediction and its applications in biology and medicine.
-
----
-
-##  Competition Overview
-
-RNA plays a critical role in essential biological processes, yet predicting its 3D structure remains a major challenge. Unlike proteins, RNA structure prediction suffers from limited experimental data and complex folding behavior.
-
-This competition builds on recent advances such as **RibonanzaNet** and challenges participants to predict full RNA 3D structures using only sequence information.
-
-**Competition Link:**  
-https://www.kaggle.com/competitions/stanford-rna-3d-folding
-
----
-
-##  Objective
-
-Given an RNA sequence, predict the **3D coordinates of the C1' atom** for each residue.
-
-For every RNA sequence:
-- Predict **5 possible 3D structures**
-- Final score is the **average of best-of-5 TM-scores**
-
----
-
-## Evaluation Metric
-
-Submissions are evaluated using **TM-score (Template Modeling Score)**:
-
-- Range: **0.0 – 1.0** (higher is better)
-- Alignment is sequence-independent
-- Structures are aligned using **US-align**
-- Best TM-score among the 5 predictions is selected per target
-
----
-
-##  Dataset Description
-
-- **train/**: RNA sequences with known 3D structures
-- **test_sequences.csv**: RNA sequences without structures (used for inference)
-- **submission.csv**: Predicted C1' atom coordinates
-
-**Submission Format:**
-```csv
-ID,resname,resid,x_1,y_1,z_1,...,x_5,y_5,z_5
-R1107_1,G,1,-7.561,9.392,9.361,...,-7.301,9.023,8.932
+<p align="center">
+  <a href="https://github.com/feroz-afm/Stanford_RNA-3d-structure-prediction/actions/workflows/ci.yml"><img src="https://github.com/feroz-afm/Stanford_RNA-3d-structure-prediction/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/PyTorch-RibonanzaNet-EE4C2C?logo=pytorch&logoColor=white" alt="PyTorch">
+  <img src="https://img.shields.io/badge/Kaggle-Stanford%20RNA%203D%20Folding-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT"></a>
+</p>
