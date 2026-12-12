@@ -38,3 +38,14 @@ def plot_ensemble(models, target_id="", path=None):
     if path:
         fig.savefig(path, dpi=100)
     return fig
+
+
+def plotly_trace(coords, title="3D Scatter Plot"):
+    """Interactive version used in the notebook (requires plotly)."""
+    import plotly.graph_objects as go
+
+    x, y, z = np.asarray(coords, float).T
+    fig = go.Figure(go.Scatter3d(x=x, y=y, z=z, mode="markers",
+                                 marker=dict(size=5, color=z, colorscale="Viridis", opacity=0.8)))
+    fig.update_layout(title=title, scene=dict(xaxis_title="X", yaxis_title="Y", zaxis_title="Z"))
+    return fig
