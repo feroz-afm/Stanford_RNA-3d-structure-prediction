@@ -101,3 +101,37 @@ Stanford_RNA-3d-structure-prediction/
 ├── docs/               # motivation, competition, method, results, limitations, …
 └── tests/              # 17 unit tests (no GPU needed)
 ```
+
+## 🚀 Quick Start
+
+```bash
+git clone https://github.com/feroz-afm/Stanford_RNA-3d-structure-prediction
+cd Stanford_RNA-3d-structure-prediction
+pip install -r requirements.txt
+make data         # competition data (Kaggle CLI)
+# add RibonanzaNet code + RibonanzaNet-3D.pt under models/ (see models/README.md)
+make predict      # outputs/submission.csv
+make evaluate     # validation best-of-5 TM-score (approx.)
+make analyze      # format, geometry and ensemble-diversity report
+```
+
+```python
+from rnafold.config import Config
+from rnafold.data import tokenize
+from rnafold.model import build_model
+from rnafold.sampling import predict_ensemble
+
+cfg = Config()
+model = build_model(cfg)
+models = predict_ensemble(model, tokenize("GGGAAACCCUUUGGG"), device=cfg.device)
+print(models.shape)   # (5, 15, 3)
+```
+
+The easiest route is the [notebook on Kaggle](notebooks/) with a GPU. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+## 🧪 Testing
+
+```bash
+pip install -r requirements-dev.txt
+make test    # tokenisation, submission round-trip and validation, TM-score, ensemble stats, MC dropout, plots
+```
