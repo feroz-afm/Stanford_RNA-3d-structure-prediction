@@ -80,3 +80,24 @@ Full analysis: [`docs/RESULTS.md`](docs/RESULTS.md) · preview data: [`results/s
 ## 🗂️ Dataset
 
 [Stanford RNA 3D Folding competition data](https://www.kaggle.com/competitions/stanford-rna-3d-folding/data): training sequences and C1′ labels (v1 and v2), validation sequences and labels, test sequences, plus MSAs and PDB mmCIF files. The test targets (R11xx) are CASP-style RNA targets. See [`data/README.md`](data/README.md).
+
+## 📁 Project Structure
+
+```
+Stanford_RNA-3d-structure-prediction/
+├── notebooks/          # original Kaggle notebook with outputs
+├── src/rnafold/        # reusable package
+│   ├── data.py         #   tokenisation, dataset, label loading
+│   ├── model.py        #   fine-tuned RibonanzaNet + xyz head
+│   ├── sampling.py     #   5 structures via MC dropout
+│   ├── submission.py   #   write / read / validate submission.csv
+│   ├── ensemble.py     #   pairwise RMSD, step lengths, radius of gyration
+│   ├── metrics.py      #   Kabsch + approximate TM-score
+│   └── plots.py        #   matplotlib and plotly 3D views
+├── scripts/            # predict · evaluate · analyze_submission · plot_structure · download_data
+├── configs/            # inference.yaml · finetune_reference.yaml
+├── models/  data/      # RibonanzaNet code, checkpoint and competition data (not committed)
+├── results/            # submission preview from the notebook run
+├── docs/               # motivation, competition, method, results, limitations, …
+└── tests/              # 17 unit tests (no GPU needed)
+```
