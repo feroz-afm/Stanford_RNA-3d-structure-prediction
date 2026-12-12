@@ -153,3 +153,12 @@ Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
 - [ ] Use the pairwise features (distance head) and MSAs
 - [ ] Diversify the ensemble: seeds, template models, other networks (RhoFold+, AlphaFold 3)
 - [ ] Fine-tune further on `train_labels.v2.csv` with temporal cutoffs
+
+## 📚 Related Work
+
+- **RibonanzaNet**: He et al. (2024), *Ribonanza: deep learning of RNA structure through dual crowdsourcing*
+- **RNA 3D deep learning**: RhoFold+ (Shen et al., 2024) · trRosettaRNA (Wang et al., 2023) · AlphaFold 3 (Abramson et al., 2024)
+- **Physics / fragments**: FARFAR2 (Watkins et al., 2020) · CASP15 RNA assessment (Das et al., 2023)
+- **Uncertainty**: MC dropout (Gal & Ghahramani, 2016) · **Metrics**: TM-score (Zhang & Skolnick, 2004), US-align (Zhang et al., 2022)
+
+Full list: [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md) · Companion project: [Stanford RNA 3D Folding Part 2: template-based baseline](https://github.com/feroz-afm/Stanford-RNA-3D-Folding-Part2-Baseline)
