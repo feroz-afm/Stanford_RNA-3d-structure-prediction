@@ -54,3 +54,25 @@ RNA sequence ─▶ tokens (A0 C1 G2 U3) ─▶ RibonanzaNet encoder (9 ConvTran
 > ℹ️ **Credit:** the RibonanzaNet architecture and the 3D fine-tuned weights are public Kaggle resources from the RibonanzaNet authors (He et al., 2024). This repository builds the inference, ensemble and submission pipeline around them. The fine-tuning settings in the notebook (lr 1e-5, 10 epochs, bf16, …) are kept for reference in `configs/finetune_reference.yaml`.
 
 Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
+
+## 📊 Results
+
+| Output | Value |
+|---|---|
+| Test targets | R1107 … R1190 |
+| Submission rows | **2,515** residues × 18 columns |
+| Structures per target | 5 (4 MC-dropout + 1 deterministic) |
+| Longest RNA predicted | 720 nt |
+| Format | valid Kaggle `submission.csv` |
+
+**Coordinate spot-check** (visible rows of the notebook output): consecutive C1′ steps range from **~2 to ~15 Å**, compared with ~6 Å in real RNA. The network predicts each residue independently, so adding **geometric refinement** is a clear next improvement.
+
+| Model | Steps R1107 residues 1→5 (Å) |
+|---|---|
+| 1 (dropout) | 5.90 · 7.42 · 3.76 · 3.08 |
+| 4 (dropout) | 6.21 · 3.25 · 5.47 · 6.06 |
+| 5 (eval) | 8.17 · 3.50 · 3.38 · 2.02 |
+
+> ⚠️ The notebook **did not compute a TM-score**, so there is no validation score here. This repo adds `make evaluate` (approximate best-of-5 TM-score on validation) and `make analyze` (geometry and ensemble diversity) to measure it.
+
+Full analysis: [`docs/RESULTS.md`](docs/RESULTS.md) · preview data: [`results/submission_preview.csv`](results/submission_preview.csv)
