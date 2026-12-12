@@ -162,3 +162,27 @@ Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
 - **Uncertainty**: MC dropout (Gal & Ghahramani, 2016) · **Metrics**: TM-score (Zhang & Skolnick, 2004), US-align (Zhang et al., 2022)
 
 Full list: [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md) · Companion project: [Stanford RNA 3D Folding Part 2: template-based baseline](https://github.com/feroz-afm/Stanford-RNA-3D-Folding-Part2-Baseline)
+
+## 👨‍💻 Author
+
+**Md Feroz Ahmed**, AI Engineer & Researcher · CSE, Pundra University of Science & Technology
+
+🌐 [Portfolio](https://feroz-portfolio-h82y.vercel.app/) · ✉️ [ferozahmedafm@gmail.com](mailto:ferozahmedafm@gmail.com) · 💼 [LinkedIn](https://www.linkedin.com/in/md-feroz-ahmed-8126b53aa/) · 📊 [Kaggle](https://www.kaggle.com/mdferozahmedafm) · 🐙 [GitHub](https://github.com/feroz-afm)
+
+## 📝 Citation
+
+```bibtex
+@software{ahmed2026rna3d,
+  author = {Ahmed, Md Feroz},
+  title  = {Stanford RNA 3D Structure Prediction with Fine-Tuned RibonanzaNet},
+  year   = {2026},
+  url    = {https://github.com/feroz-afm/Stanford_RNA-3d-structure-prediction}
+}
+```
+Please also cite RibonanzaNet (He et al., 2024) when you use the model.
+
+## 📄 License
+
+[MIT](LICENSE) for this repository's code and docs. The RibonanzaNet code and weights and the competition data keep their own licenses and terms.
+
+<p align="center"><sub>⭐ Star the repo if it helps your RNA structure work!</sub></p>
