@@ -34,3 +34,23 @@ The Kaggle notebook has been turned into a tested Python package (`src/rnafold`)
 - **Learning goal**: hands-on experience with biological sequence models, PyTorch inference on GPUs and structure metrics.
 
 More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md) · [`docs/COMPETITION.md`](docs/COMPETITION.md)
+
+## 🔬 Method
+
+```
+RNA sequence ─▶ tokens (A0 C1 G2 U3) ─▶ RibonanzaNet encoder (9 ConvTransformer layers)
+             ─▶ 256-d per-residue features ─▶ Linear(256→3) ─▶ C1′ (x, y, z)
+             ─▶ ×4 model.train() [dropout 0.2]  +  ×1 model.eval()  ─▶ 5 structures ─▶ submission.csv
+```
+
+| Component | Details |
+|---|---|
+| Backbone | RibonanzaNet, `pairwise.yaml` config, 9 ConvTransformer encoder layers |
+| Head | `nn.Linear(256, 3)` on sequence features |
+| Weights | public fine-tuned checkpoint `RibonanzaNet-3D.pt` (all keys matched) |
+| Ensemble | Monte-Carlo dropout (p = 0.2) for models 1–4, deterministic model 5 |
+| Hardware | Kaggle GPU, internet off |
+
+> ℹ️ **Credit:** the RibonanzaNet architecture and the 3D fine-tuned weights are public Kaggle resources from the RibonanzaNet authors (He et al., 2024). This repository builds the inference, ensemble and submission pipeline around them. The fine-tuning settings in the notebook (lr 1e-5, 10 epochs, bf16, …) are kept for reference in `configs/finetune_reference.yaml`.
+
+Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
