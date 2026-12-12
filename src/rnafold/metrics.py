@@ -34,3 +34,28 @@ def kabsch(P, Q, weights=None):
     D = np.diag([1, 1, d])
     R = Vt.T @ D @ U.T
     return R, qc - pc @ R.T
+
+
+def tm_score(pred, ref, iterations: int = 20) -> float:
+    pred, ref = np.asarray(pred, float), np.asarray(ref, float)
+    mask = ~(np.isnan(pred).any(1) | np.isnan(ref).any(1))
+    P, Q = pred[mask], ref[mask]
+    L = len(ref)
+    if len(P) < 3:
+        return 0.0
+    dd = d0(L)
+    best, sel = 0.0, np.ones(len(P), bool)
+    for _ in range(iterations):
+        R, t = kabsch(P[sel], Q[sel])
+        dist = np.linalg.norm(P @ R.T + t - Q, axis=1)
+        score = float(np.sum(1 / (1 + (dist / dd) ** 2)) / L)
+        best = max(best, score)
+        new = dist < max(dd, 4.0)
+        if new.sum() < 3 or np.array_equal(new, sel):
+            break
+        sel = new
+    return best
+
+
+def best_of_n(predictions, ref) -> float:
+    return max(tm_score(p, ref) for p in predictions)
