@@ -135,3 +135,21 @@ The easiest route is the [notebook on Kaggle](notebooks/) with a GPU. See [`docs
 pip install -r requirements-dev.txt
 make test    # tokenisation, submission round-trip and validation, TM-score, ensemble stats, MC dropout, plots
 ```
+
+## ⚠️ Limitations
+
+- The model and weights come from public RibonanzaNet resources. No training is done here.
+- There is no TM-score or validation run in the original notebook.
+- Raw network coordinates are not geometrically constrained, so C1′ steps can be unrealistic.
+- All 5 models come from one network (dropout only), and MSAs and templates are unused.
+- Dropout sampling was unseeded in the notebook; it is seeded in the package.
+
+Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
+
+## 🛣️ Future Work
+
+- [ ] Score validation with US-align and report best-of-5 TM-score
+- [ ] Add geometric refinement (C1′ step ≈ 6 Å, clash removal)
+- [ ] Use the pairwise features (distance head) and MSAs
+- [ ] Diversify the ensemble: seeds, template models, other networks (RhoFold+, AlphaFold 3)
+- [ ] Fine-tune further on `train_labels.v2.csv` with temporal cutoffs
