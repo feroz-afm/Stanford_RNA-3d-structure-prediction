@@ -25,3 +25,12 @@ This project solves it end to end with deep learning:
 5. **Write** a ready-to-submit `submission.csv`.
 
 The Kaggle notebook has been turned into a tested Python package (`src/rnafold`) with scripts for prediction, validation scoring, submission checks and 3D visualisation.
+
+## 💡 Why This Project
+
+- **Function follows shape**: RNA 3D structure drives catalysis, gene regulation and viral replication, and guides RNA-targeted drugs and mRNA design.
+- **Data-poor problem**: far fewer RNA than protein structures exist, so transferring knowledge from a large pre-trained RNA model (RibonanzaNet) is a natural strategy.
+- **Best-of-5 metric**: MC dropout gives a cheap, diverse ensemble from a single network.
+- **Learning goal**: hands-on experience with biological sequence models, PyTorch inference on GPUs and structure metrics.
+
+More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md) · [`docs/COMPETITION.md`](docs/COMPETITION.md)
