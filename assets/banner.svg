@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Stanford RNA 3D Structure Prediction">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#134e4a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="url(#bg)"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="15" fill="#5eead4" opacity="0.12">
+    <text x="20" y="30">GGGGGCCACAGCAGAAGCGUUCACGUCGCAGCCCCUGUCAGAUUCUGGUGAAUCUGCGAAUUCUGCUGGGGGCCACAGCAGAAGCG</text>
+    <text x="20" y="290">AUCGUACGGAUUCGCAGGCUACGUAGCCUAGGCAUCGGAUUCGACGGCUAGCUAGCAUCGGAUCGAUCGGCAUGCUAGCAUCGAU</text>
+  </g>
+  <polyline fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linejoin="round" opacity="0.9"
+    points="860,70 900,95 930,80 955,110 990,100 1010,135 1050,125 1070,160 1040,190 1000,180 975,215 940,200 910,230 880,210 900,175 935,165 950,140 920,125 885,140 860,120"/>
+  <g fill="#f97316">
+    <circle cx="860" cy="70" r="7"/><circle cx="955" cy="110" r="6"/><circle cx="1050" cy="125" r="6"/>
+    <circle cx="1040" cy="190" r="6"/><circle cx="940" cy="200" r="6"/><circle cx="900" cy="175" r="6"/><circle cx="860" cy="120" r="7"/>
+  </g>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="70" y="85" font-size="18" font-weight="600" fill="#5eead4" letter-spacing="2">KAGGLE · STANFORD RNA 3D FOLDING</text>
+    <text x="70" y="150" font-size="50" font-weight="800" fill="#ffffff">RNA 3D Structure Prediction</text>
+    <text x="70" y="198" font-size="25" fill="#cbd5e1">Fine-tuned RibonanzaNet · sequence → C1′ coordinates</text>
+    <text x="70" y="240" font-size="20" fill="#fdba74">5 structures per RNA with Monte-Carlo dropout</text>
+  </g>
+</svg>
