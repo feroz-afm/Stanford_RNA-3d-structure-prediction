@@ -1,0 +1,9 @@
+# Inference settings used in the notebook (see src/rnafold/config.py)
+data_dir: data/stanford-rna-3d-folding
+ribonanza_dir: models/ribonanzanet2d-final        # contains Network.py and configs/
+model_config: configs/pairwise.yaml
+checkpoint: models/ribonanzanet-3d-finetune/RibonanzaNet-3D.pt
+n_models: 5
+n_dropout_samples: 4      # model.train() passes -> MC-dropout diversity
+dropout: 0.2
+device: cuda
