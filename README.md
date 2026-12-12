@@ -76,3 +76,7 @@ Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md)
 > ⚠️ The notebook **did not compute a TM-score**, so there is no validation score here. This repo adds `make evaluate` (approximate best-of-5 TM-score on validation) and `make analyze` (geometry and ensemble diversity) to measure it.
 
 Full analysis: [`docs/RESULTS.md`](docs/RESULTS.md) · preview data: [`results/submission_preview.csv`](results/submission_preview.csv)
+
+## 🗂️ Dataset
+
+[Stanford RNA 3D Folding competition data](https://www.kaggle.com/competitions/stanford-rna-3d-folding/data): training sequences and C1′ labels (v1 and v2), validation sequences and labels, test sequences, plus MSAs and PDB mmCIF files. The test targets (R11xx) are CASP-style RNA targets. See [`data/README.md`](data/README.md).
