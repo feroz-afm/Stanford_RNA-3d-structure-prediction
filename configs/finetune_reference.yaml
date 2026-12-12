@@ -1,0 +1,19 @@
+# Training configuration of the RibonanzaNet-3D fine-tuning run, as written in the notebook.
+# Kept for reference only: the notebook loads the finished checkpoint and does no training.
+seed: 0
+cutoff_date: "2020-01-01"
+test_cutoff_date: "2022-05-01"
+max_len: 384
+batch_size: 1
+learning_rate: 1.0e-5
+weight_decay: 0.0
+mixed_precision: bf16
+epochs: 10
+cos_epoch: 5
+loss_power_scale: 1.0
+max_cycles: 1
+grad_clip: 0.1
+gradient_accumulation_steps: 1
+d_clamp: 30
+structural_violation_epoch: 50
+balance_weight: false
