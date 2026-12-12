@@ -11,3 +11,17 @@
   <img src="https://img.shields.io/badge/Kaggle-Stanford%20RNA%203D%20Folding-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow" alt="MIT"></a>
 </p>
+
+## 📌 Overview
+
+The **Stanford RNA 3D Folding** Kaggle competition asks for the 3D position of every nucleotide's **C1′ atom**, predicted from the RNA sequence alone. Each target gets **5 candidate structures**, scored by best-of-5 **TM-score**.
+
+This project solves it end to end with deep learning:
+
+1. **Tokenise** the sequence (A, C, G, U → 0–3).
+2. **Encode** it with **RibonanzaNet**, a transformer pre-trained on millions of RNA chemical-mapping profiles, fine-tuned for 3D.
+3. **Regress coordinates** with a linear head (256 → x, y, z) for every residue.
+4. **Sample 5 structures**: 4 Monte-Carlo-dropout passes plus 1 deterministic pass.
+5. **Write** a ready-to-submit `submission.csv`.
+
+The Kaggle notebook has been turned into a tested Python package (`src/rnafold`) with scripts for prediction, validation scoring, submission checks and 3D visualisation.
